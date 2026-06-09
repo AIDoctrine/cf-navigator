@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CF Navigator v10</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--bg:#0a0c10;--pn:#11141b;--cd:#161a24;--bd:#252a38;--ba:#3a4260;--au:#e8b84b;--ad:#a07d2e;--ag:rgba(232,184,75,.12);--gn:#4ade80;--gd:rgba(74,222,128,.06);--rd:#f87171;--cy:#67e8f9;--pu:#c084fc;--bl:#60a5fa;--tx:#e2e4ea;--dm:#8890a4;--mt:#555d74;--M:'JetBrains Mono',monospace;--D:'Playfair Display',serif;--B:'DM Sans',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:var(--B);min-height:100vh}
+.W{max-width:880px;margin:0 auto;padding:1.2rem;position:relative;z-index:1}
+h1{font-family:var(--D);font-size:1.6rem;text-align:center;margin-bottom:.15rem}h1 em{color:var(--au);font-style:italic}
+.sb{text-align:center;font-size:.6rem;color:var(--mt);margin-bottom:.8rem;font-style:italic}
+.IA{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:.9rem;margin-bottom:.6rem}
+.IA label{font-family:var(--M);font-size:.45rem;letter-spacing:.1em;text-transform:uppercase;color:var(--au);display:block;margin-bottom:.3rem}
+.IR{display:flex;gap:.35rem}#NI{flex:1;background:var(--bg);border:1px solid var(--ba);border-radius:6px;padding:.45rem .6rem;color:var(--tx);font-family:var(--M);font-size:.85rem;outline:none;transition:border .2s}#NI:focus{border-color:var(--au)}
+#GO{background:linear-gradient(135deg,var(--ad),var(--au));color:#000;border:none;border-radius:6px;padding:.45rem .9rem;font-family:var(--M);font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .1s}#GO:hover{transform:translateY(-1px)}
+.PS{display:flex;flex-wrap:wrap;gap:2px;margin-top:.35rem}.PR{background:var(--bg);border:1px solid var(--bd);border-radius:3px;padding:1px 4px;font-family:var(--M);font-size:.48rem;color:var(--dm);cursor:pointer;transition:all .1s}.PR:hover{border-color:var(--ad);color:var(--au)}.PR b{color:var(--tx)}
+#O{display:none}
+/* HERO formula */
+.HE{background:linear-gradient(135deg,var(--cd),var(--pn));border:1.5px solid var(--ad);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.5rem;text-align:center;animation:fi .2s ease}
+.HE .val{font-family:var(--D);font-size:1.3rem;color:var(--tx);margin-bottom:.3rem}
+.HE .eq{font-family:var(--M);font-size:1.05rem;color:var(--au);font-weight:600;line-height:1.6;margin:.2rem 0}
+.HE .kw{font-family:var(--M);font-size:.68rem;color:var(--gn);line-height:1.5}
+.HE .sub{font-family:var(--M);font-size:.55rem;color:var(--dm);margin-top:.3rem}
+.BG{display:inline-block;padding:1px 6px;border-radius:8px;font-family:var(--M);font-size:.48rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.Br{background:rgba(96,165,250,.08);color:var(--bl);border:1px solid rgba(96,165,250,.15)}.Ba{background:rgba(192,132,252,.08);color:var(--pu);border:1px solid rgba(192,132,252,.15)}.Bt{background:rgba(232,184,75,.08);color:var(--au);border:1px solid rgba(232,184,75,.15)}.Bi{background:rgba(103,232,249,.08);color:var(--cy);border:1px solid rgba(103,232,249,.15)}
+/* Zone colors */
+.zc{color:var(--gn)}.zg{color:var(--rd)}.zl{color:var(--cy)}.zs{color:var(--dm)}
+/* DNA bar */
+.DNA{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:.5rem .7rem;margin-bottom:.4rem;animation:fi .25s ease}
+.DNA .cf{display:flex;flex-wrap:wrap;gap:1px;margin-top:.2rem}.D{background:var(--bg);border:1px solid var(--bd);border-radius:2px;padding:0 3px;font-family:var(--M);font-size:.65rem;line-height:1.6;cursor:default;transition:border .1s}.D:hover{border-color:var(--au)}.D.kg{border-color:var(--gn);color:var(--gn)}.D.ks{border-color:var(--pu);color:var(--pu)}.D.ip{border-color:var(--au);color:var(--au);font-weight:600}
+.SC{color:var(--mt);font-family:var(--M);font-size:.6rem;padding:0 1px}
+/* Digit TAX */
+.DT{background:var(--cd);border:1px solid var(--ad);border-radius:8px;padding:.6rem .8rem;margin-bottom:.4rem;animation:fi .3s ease}
+.DT .hd{font-family:var(--M);font-size:.45rem;color:var(--au);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+.DT .pair{font-family:var(--M);font-size:.78rem;color:var(--tx);margin-bottom:.2rem}
+.DT .grid{display:flex;gap:0;margin:.3rem 0}.DT .col{display:flex;flex-direction:column;align-items:center;min-width:26px}.DT .col+.col{border-left:1px solid var(--bd)}
+.DT .d{font-family:var(--M);font-size:.65rem;padding:1px 5px;color:var(--dm)}.DT .plus{font-size:.4rem;color:var(--mt)}.DT .ln{width:100%;border-top:1px solid var(--au);margin:1px 0}
+.DT .s{font-family:var(--M);font-size:.7rem;font-weight:700;padding:1px 5px}.DT .k{font-family:var(--M);font-size:.38rem}
+/* Detail panels */
+.P{margin-bottom:.3rem}.PH{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:.3rem .5rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;font-family:var(--M);font-size:.5rem;color:var(--dm);letter-spacing:.05em;text-transform:uppercase;transition:all .15s;user-select:none}.PH:hover{border-color:var(--ba);color:var(--tx)}.PH .arr{transition:transform .2s;font-size:.4rem}
+.PB{display:none;background:var(--pn);border:1px solid var(--bd);border-top:0;border-radius:0 0 6px 6px;padding:.4rem .5rem;font-family:var(--M);font-size:.6rem;line-height:1.6;animation:fi .15s ease}
+.PB .r{padding:.1rem 0;border-bottom:1px solid rgba(255,255,255,.03)}.PB .o{color:var(--cy)}.PB .n{color:var(--au)}.PB .f{color:var(--gn);font-weight:600}
+.FT{text-align:center;padding:.5rem;font-family:var(--M);font-size:.38rem;color:var(--mt)}.FT a{color:var(--au);text-decoration:none}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:600px){h1{font-size:1.2rem}.IR{flex-direction:column}.HE .eq{font-size:.85rem}}
+</style></head><body><div class="W">
+<h1>CF Navigator — <em>DNA of Numbers</em></h1>
+<div class="sb">Enter a number. See its parents and operation.</div>
+<div class="IA"><label>Number · Fraction · Expression</label>
+<div class="IR"><input id="NI" placeholder="137 · 80811 · 456/789 · sqrt(2)*pi · ln(240)" spellcheck="false" autocomplete="off"><button id="GO">Navigate ▸</button></div>
+<div class="PS" id="PS"></div></div>
+<div id="O"></div>
+<div class="FT">CF Navigator v10 · UCT · <a href="https://doi.org/10.5281/zenodo.19978109">DOI:10.5281/zenodo.19978109</a> · © 2026 A.Novgorodtsev</div>
+</div><script>
+// ══════════ K-DICTIONARY ══════════
+const KD={2:['K₁','Duality','kg'],3:['3gen','Generations','ks'],4:['d','Spacetime','ks'],5:['σ','Embedding','ks'],6:['K₂','Hex kiss','kg'],7:['TAX','Im(𝕆)','ks'],8:['rank','rank(E₈)','ks'],10:['c','Light','ks'],12:['K₃','3D kiss','kg'],14:['D','dim(G₂)','ks'],16:['ν','Spinor','ks'],20:['AA','Amino acids','ks'],23:['a₈𝒦','Stark-H','ks'],24:['K₄','4D kiss','kg'],27:['dT−1','Projection','ks'],30:['h','Coxeter','ks'],40:['K₅','5D kiss','kg'],43:['Δ','Temporal','ks'],55:['F₁₀','Fibonacci','ks'],67:['H₀','Hubble','ks'],72:['K₆','6D kiss','kg'],114:['Nf','K₇−K₃','ks'],126:['K₇','7D kiss','kg'],240:['K₈','E₈ roots','kg']};
+const KN=[240,126,72,40,24,12,6,2],KVALS=Object.keys(KD).map(Number).sort((a,b)=>b-a);
+const PI=Math.PI,KAP=Math.log2(4/3);
+const KCFSIG=[[2,2,2],[3,1,5,2],[5,2],[23]];
+// ══════════ E₈ ZONES (UCT v22 §19A.6) ══════════
+const E8C=new Set([1,3,5,7,13,21,27,41,45,47,49,51,53,55,61,69,75,89,93,95,97,99,101,103,109,117,123,137,141,143,145,147,149,151,157,165,171,185,189,191,193,195,197,199,205,213,219,233,237,239]);
+const E8G=new Set([79,159,207]);
+function zoneOf(n){const r=((n%240)+240)%240;if(r%2===0)return{zone:'E₈⁰',name:'Shadow',cls:'zs',color:'var(--dm)'};if(E8G.has(r))return{zone:'E₈⁻',name:'Gas',cls:'zg',color:'var(--rd)'};if(E8C.has(r))return{zone:'E₈⁺',name:'Crystal',cls:'zc',color:'var(--gn)'};return{zone:'E₈⁰c',name:'Life',cls:'zl',color:'var(--cy)'}}
+function spectral(n){return KN.map(k=>({k,r:((n%k)+k)%k}))}
+const INFO_CAP=Math.log2(240); // 7.9 bits
+function kN(v){return KD[v]?KD[v][0]:null}
+function esc(s){return(s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+// ══════════ PRESETS ══════════
+const P=[['α⁻¹','137.035999084'],['137','137'],['π','pi'],['φ','phi'],['√2','sqrt(2)'],['𝒦','log2(4/3)'],['20','20'],['234','234'],['1764','1764'],['1836','1836'],['80811','80811'],['e^π','exp(pi)'],['ln(240)','ln(240)'],['sin(π/6)','sin(pi/6)'],['456/789','456/789'],['H₀','67.4'],['γ','0.37372'],['80.811','80.811'],['8117892','8117892'],['76/596','76/596'],['0.1275','0.1275167785'],['83M','83150928']];
+const ps=document.getElementById('PS');P.forEach(([n,v])=>{const b=document.createElement('div');b.className='PR';b.innerHTML=`<b>${n}</b>`;b.onclick=()=>{document.getElementById('NI').value=v;run()};ps.appendChild(b)});
+
+// ══════════ NORMALIZER ══════════
+function norm(s){let x=s.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-');
+  const P=[];x=x.replace(/Math\.[A-Za-z0-9_]+/g,m=>{P.push(m);return`__M${P.length-1}__`});
+  x=x.replace(/π/g,'__PI__').replace(/φ/g,'__PHI__').replace(/\bpi\b/gi,'__PI__').replace(/\bphi\b/gi,'__PHI__').replace(/\be\b(?![\w.])/gi,'__E__');
+  const FM={sqrt:'Math.sqrt',ln:'Math.log',log2:'Math.log2',log:'Math.log',sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',exp:'Math.exp',asin:'Math.asin',acos:'Math.acos'};
+  x=x.replace(/\b(sqrt|ln|log2|log|sin|cos|tan|exp|asin|acos)\s*\(/gi,(m,fn)=>FM[fn.toLowerCase()]+'(');
+  x=x.replace(/__PI__/g,'Math.PI').replace(/__PHI__/g,'((1+Math.sqrt(5))/2)').replace(/__E__/g,'Math.E');
+  x=x.replace(/__M(\d+)__/g,(_,i)=>P[+i]);return x}
+
+// ══════════ ENGINE ══════════
+function bGcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a}
+function bCF(p,q,mx=40){const d=[];if(q<0n){p=-p;q=-q}for(let i=0;i<mx&&q!==0n;i++){let a=p/q;if(p<0n&&p%q!==0n)a-=1n;d.push(Number(a));const r=p-a*q;p=q;q=r}return d}
+function fCF(x,mx=25){const d=[];for(let i=0;i<mx;i++){const a=Math.floor(x);d.push(a);const f=x-a;if(Math.abs(f)<1e-11)break;x=1/f;if(Math.abs(x)>1e6)break}return d}
+function cv(cf){const r=[];let h0=0,h1=1,k0=1,k1=0;for(const a of cf){const h=a*h1+h0,k=a*k1+k0;r.push([h,k]);h0=h1;h1=h;k0=k1;k1=k}return r}
+function fc(n){n=Math.abs(n);if(n<=1)return[n];const f=[];for(let d=2;d*d<=n;d++){while(n%d===0){f.push(d);n/=d}}if(n>1)f.push(n);return f}
+function kDec(n){n=Math.abs(n);if(n>5000){const p=[];let r=n;for(const k of KN){if(r>=k){const q=Math.floor(r/k);p.push(q>1?q+'×'+(KD[k]?KD[k][0]:k):(KD[k]?KD[k][0]:k));r-=q*k}}if(r)p.push(''+r);return p.join('+')||'0'}let r=n,p=[];for(const k of KN){while(r>=k){p.push(k);r-=k}}return p.map(k=>KD[k]?KD[k][0]:k).join('+')+((r&&p.length)?'+'+r:r&&!p.length?''+r:'')||'0'}
+
+// ══════════ FORMULA FINDER (the core) ══════════
+function primeK(p){// K-proximity for a prime
+  if(KD[p])return{p,k:KD[p][0],d:0};
+  let best=null;for(const[k,v]of Object.entries(KD)){const ki=+k,d=p-ki;if(Math.abs(d)<=3&&(!best||Math.abs(d)<Math.abs(best.d)))best={p,k:v[0],d,base:ki}}
+  return best}
+
+function factorWord(n){// K-word for a factor (short form)
+  if(KD[n])return KD[n][0];
+  // Try K_a × K_b
+  for(const a of KVALS){if(a>n||!a)continue;const q=Math.floor(n/a),r=n-a*q;
+    if(r===0&&KD[q])return`${KD[a][0]}×${KD[q][0]}`;
+    if(KD[q]&&KD[r]&&r>0)return`${KD[a][0]}×${KD[q][0]}+${KD[r][0]}`;
+    const q2=q+1,r2=a*q2-n;if(KD[q2]&&r2>0&&KD[r2])return`${KD[a][0]}×${KD[q2][0]}−${KD[r2][0]}`}
+  const pk=primeK(n);if(pk&&pk.d!==0)return`${pk.k}${pk.d>0?'+'+pk.d:pk.d}`;
+  return null}
+
+function findFormula(N){
+  N=Math.abs(Math.round(N));const R=[];
+  // Op1/2: K_a ± K_b
+  for(const a of KVALS){const b=N-a;if(b>0&&KD[b])R.push({f:`${KD[a][0]}+${KD[b][0]}`,p:0});
+    if(b<0&&KD[-b])R.push({f:`${KD[a][0]}−${KD[-b][0]}`,p:0})}
+  // Op3/4: K_a × K_b, K_a × K_b ± K_c
+  for(const a of KVALS){if(!a)continue;const q=Math.floor(N/a),r=N-a*q;
+    if(r===0&&KD[q])R.push({f:`${KD[a][0]}×${KD[q][0]}`,p:-1});
+    if(KD[q]&&KD[r]&&r>0)R.push({f:`${KD[a][0]}×${KD[q][0]}+${KD[r][0]}`,p:1});
+    const q2=q+1,r2=a*q2-N;if(KD[q2]&&KD[r2]&&r2>0)R.push({f:`${KD[a][0]}×${KD[q2][0]}−${KD[r2][0]}`,p:1})}
+  const S=new Set,u=[];R.sort((a,b)=>a.p-b.p);for(const r of R)if(!S.has(r.f)){S.add(r.f);u.push(r.f)}return u.slice(0,6)}
+
+// bestFactorPair removed in v9 — functionality integrated into inline pair loop
+
+function kFunc(x){const ax=Math.abs(x),R=[];
+  if(x>-10&&x<10){const ex=Math.exp(x);for(const[k,v]of Object.entries(KD)){const ki=+k;if(Math.abs(ex-ki)<.5)R.push({f:`ln(${v[0]})`,e:Math.abs(Math.log(ki)-x)/(Math.abs(x)||1)*100})}}
+  if(ax>.5){const lx=Math.log(ax);for(const[k,v]of Object.entries(KD)){const ki=+k;if(Math.abs(lx-ki)<.3)R.push({f:`e^${v[0]}`,e:Math.abs(Math.exp(ki)-ax)/ax*100})}}
+  {const x2=x*x;for(const[k,v]of Object.entries(KD)){const ki=+k;if(Math.abs(x2-ki)<.5)R.push({f:`√${v[0]}`,e:Math.abs(Math.sqrt(ki)-ax)/ax*100})}}
+  if(ax<=1){const as=Math.asin(x);for(const[k,v]of Object.entries(KD)){const ki=+k;const r=as/PI*ki,rn=Math.round(r);if(Math.abs(r-rn)<.01&&rn>0&&rn<=4)R.push({f:`sin(${rn===1?'':rn}π/${v[0]})`,e:Math.abs(Math.sin(rn*PI/ki)-x)/Math.max(ax,1e-15)*100})}}
+  for(const[k,v]of Object.entries(KD)){const ki=+k;const p=ax*ki;if(p>1&&p<1e4&&Math.abs(p-Math.round(p))<.01){const ip=Math.round(p);if(KD[ip])R.push({f:`${KD[ip][0]}/${v[0]}`,e:Math.abs(ip/ki-ax)/ax*100})}}
+  return R.sort((a,b)=>a.e-b.e).slice(0,4)}
+
+function digitTax(N){
+  N=Math.abs(Math.round(N));if(N<10||N>1e9)return[];
+  const results=[];const sqrt=Math.floor(Math.sqrt(N));
+  for(let a=2;a<=Math.min(sqrt,99999);a++){
+    if(N%a!==0)continue;const b=N/a;
+    const sa=String(a),sb=String(b),m=Math.max(sa.length,sb.length);
+    const A=sa.padStart(m,'0').split('').map(Number),B=sb.padStart(m,'0').split('').map(Number);
+    const vec=A.map((x,i)=>x+B[i]),sig=vec.map(x=>kN(x)),hits=sig.filter(Boolean).length,score=hits/vec.length;
+    if(score>=0.5)results.push({a,b,A,B,vec,sig,hits,score,code:vec.map((v,i)=>sig[i]||v).join(sig.every(Boolean)?'·':',')});
+  }
+  results.sort((x,y)=>y.score!==x.score?y.score-x.score:Math.abs(String(x.a).length-String(x.b).length)-Math.abs(String(y.a).length-String(y.b).length));
+  return results.slice(0,5)}
+
+function fail(msg){const o=document.getElementById('O');o.innerHTML=`<div class="HE" style="border-color:var(--rd)"><div class="eq" style="color:var(--rd)">${msg}</div></div>`;o.style.display='block'}
+
+function sup(n){return String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}
+function kPow(n){if(n<4)return null;for(const ks of Object.keys(KD)){const k=+ks;if(k<2)continue;let p=k*k,m=2;while(p<=n&&p>0){if(p===n)return{k,m,label:KD[k][0]+sup(m)};p*=k;m++;if(m>20)break}}return null}
+function kSmLabel(n){if(n<2)return null;const KPL=[[2,'K₁'],[3,'3g'],[5,'σ'],[7,'T']];const pts=[];let r=n;for(const[p,lb]of KPL){let e=0;while(r%p===0){r/=p;e++}if(e>0)pts.push(lb+(e>1?sup(e):''))}return r===1&&pts.length?pts.join('·'):null}
+function scCand(np,nq,k){const anp=Math.abs(np);let sc=0;const tags=[];
+  const KISS=new Set([2,6,12,24,40,72,126,240]);const KPRIME=new Set([2,3,5,7]);
+  if(KD[nq]){sc+=10;tags.push(KD[nq][0]);if(KISS.has(nq))sc+=5}const pQ=kPow(nq);if(pQ){sc+=7;if(KPRIME.has(pQ.k))sc+=1;tags.push(pQ.label)}const sQ=kSmLabel(nq);if(sQ&&!pQ&&!KD[nq]){sc+=4;tags.push(sQ)}
+  // S-18 projection: nq = K^a × c^b?
+  let s18Q=null;if(!KD[nq]&&!pQ){const cb=100,qr=nq/k;if(nq%cb===0){const base=nq/cb;if(base>10*qr&&(base&(base-1))===0&&base>=2){const m=Math.round(Math.log2(base));s18Q={pp:{k:2,m,label:'K₁'+sup(m)},b:2,label:'K₁'+sup(m)+'×c²'};sc+=8;tags.push(s18Q.label);
+    const kBase=k/100;if(Number.isInteger(kBase)&&KD[kBase]){sc+=3;tags.push('via ×'+KD[kBase][0])}}}}
+  if(KD[anp]){sc+=10;tags.push(KD[anp][0])}const pN=kPow(anp);if(pN){sc+=7;tags.push(pN.label)}const sN=kSmLabel(anp);if(sN&&!pN&&!KD[anp]){sc+=4;tags.push(sN)}
+  // S-18 projection on numerator too
+  if(!KD[anp]&&!pN){const cb=100,ar=anp/k;if(anp%cb===0){const nb=anp/cb;if(nb>10*ar){const pp=kPow(nb);if(pp){sc+=5;tags.push(pp.label+'×c²')}}}}
+  if(!s18Q){if(KD[k]){sc+=3;tags.push('×'+KD[k][0])}else{const pk=kPow(k);if(pk){sc+=2;tags.push('×'+pk.label)}}}
+  const wq=factorWord(nq),wp=factorWord(anp);
+  if(!s18Q){if(wq&&!pQ&&!KD[nq]&&!sQ){sc+=1;if(!tags.length)tags.push(wq)}
+  if(wp&&!pN&&!KD[anp]&&!sN){sc+=1;if(!tags.length)tags.push(wp)}}
+  return{np,nq,k,sc,tags,s18:!!s18Q,wq:KD[nq]?.[0]||pQ?.label||s18Q?.label||sQ||wq||'',wp:KD[anp]?.[0]||pN?.label||sN||wp||'',D:2*Math.log10(nq)}}
+function genCands(rp,rq){const arp=Math.abs(rp),aqr=Math.abs(rq),MX=1e7,seen=new Map();
+  function add(k){const nq=aqr*k,np=arp*k;if(nq>MX||np>MX)return;const c=scCand(rp>0?np:-np,nq,k);
+    if(k===1&&!KD[nq]&&!kPow(nq)&&!KD[Math.abs(np)]&&!kPow(Math.abs(np)))c.sc+=5;
+    const ex=seen.get(nq);if(!ex||c.sc>ex.sc)seen.set(nq,c)}
+  for(let k=1;k<=24;k++)add(k);
+  // 7-smooth k scan
+  const sm=new Set([1]);const q=[1];while(q.length){const n=q.shift();for(const p of[2,3,5,7]){const m=n*p;if(m>MX/aqr||sm.has(m))continue;sm.add(m);q.push(m);if(m>24)add(m)}}
+  // Target KD denominators
+  for(const ks of Object.keys(KD)){const t=+ks;if(t>=aqr&&t<=MX&&t%aqr===0)add(t/aqr)}
+  return[...seen.values()].sort((a,b)=>{if(b.sc!==a.sc)return b.sc-a.sc;if(a.s18&&b.s18)return b.nq-a.nq;if(a.s18!==b.s18)return a.s18?-1:1;return a.nq-b.nq})}
+
+// ══════════ MAIN ══════════
+function run(){
+  const raw=document.getElementById('NI').value.trim();if(!raw){fail('Enter a number or expression');return}
+  let val,cf,exactFrac=null,isExpr=false,origFrac=null;
+  const fm=raw.match(/^(-?\d+)\s*[÷\/]\s*(\d+)$/);
+  if(fm){const fn=BigInt(fm[1]),fd=BigInt(fm[2]);origFrac=[Number(fn),Number(fd)];const g=bGcd(fn<0n?-fn:fn,fd);exactFrac=[fn/g,fd/g];val=Number(fn)/Number(fd);cf=bCF(fn,fd)}
+  else{const ep=raw.match(/^-?\d*\.?\d+$/);
+    if(ep){val=parseFloat(raw);const dot=raw.indexOf('.');if(dot>=0){const dp=raw.length-dot-1;const n=BigInt(raw.replace('.','').replace(/^0+/,'')||'0'),d=10n**BigInt(dp);const g=bGcd(n<0n?-n:n,d);exactFrac=[n/g,d/g]}cf=exactFrac?bCF(exactFrac[0],exactFrac[1]):fCF(val)}
+    else{isExpr=true;try{val=Function('"use strict";return('+norm(raw)+')')()}catch(e){fail('Cannot parse: <span style="color:var(--dm)">'+esc(raw)+'</span>');return}
+      if(!isFinite(val)){fail('Result is not finite');return}cf=fCF(val)}}
+  const cvs=cv(cf),last=cvs[cvs.length-1]||[0,1];
+  // Classify — find simple rational convergent
+  let ratConv=null,deepConv=null;
+  {const iPrec=isExpr?1e-14:Math.pow(10,-Math.max((raw.replace(/[^0-9]/g,'').length)-1,5));
+    for(let i=2;i<cf.length;i++){if(Math.abs(cf[i])>25&&i-1<cvs.length){const[p,q]=cvs[i-1];if(q>0&&q<1e8){const re=Math.abs(p/q-val)/(Math.abs(val)||1);if(re<iPrec){ratConv=[p,q];
+        // Capture deeper convergent (at position i, uses the large cf element)
+        if(i<cvs.length){const[dp,dq]=cvs[i];if(dq>q&&dq<1e9)deepConv=[dp,dq,Math.ceil(2*Math.log10(dq))]}
+        break}}}}
+    if(ratConv&&exactFrac&&Number(exactFrac[1])>1000)exactFrac=null}  const isRat=exactFrac!==null||ratConv!==null;
+  const isInt=Number.isInteger(val)||(Math.abs(val-Math.round(val))<1e-9&&Math.abs(val)>=2);
+  const alg=!isRat&&!isInt?(()=>{const t=cf.slice(1);for(let p=1;p<=5&&p*4<=t.length;p++){let ok=true;for(let c=1;c<4;c++)if(t.slice(0,p).join()!==t.slice(c*p,(c+1)*p).join()){ok=false;break}if(ok)return{per:p,rep:t.slice(0,p)}}return null})():null;
+  const ty=isInt?'i':isRat?'r':alg?'a':'t';
+  const rp=ratConv?ratConv[0]:(exactFrac?Number(last[0]):0),rq=ratConv?ratConv[1]:(exactFrac?Number(last[1]):1);
+  let h='';
+
+  // ═══ HERO: THE FORMULA ═══
+  h+=`<div class="HE"><div class="val">${esc(raw)}${isExpr?' = '+val:''}</div>`;
+  const tyLabel={i:'Integer',r:'Rational',a:'Algebraic',t:'Transcendental'}[ty];
+  const tyCls={i:'Bi',r:'Br',a:'Ba',t:'Bt'}[ty];
+  h+=`<span class="BG ${tyCls}">${tyLabel}</span>`;
+  // ═══ ZONE + SPECTRAL (v9) ═══
+  if(ty==='i'){const zN=Math.abs(Math.round(val)),z=zoneOf(zN),sp=spectral(zN);
+    h+=` <span class="BG" style="background:${z.color}11;color:${z.color};border:1px solid ${z.color}33" title="mod 240 = ${zN%240}">${z.zone} ${z.name}</span>`;
+    h+=`<div style="font-family:var(--M);font-size:.42rem;color:var(--dm);margin-top:.15rem;display:flex;gap:2px;flex-wrap:wrap">`;
+    sp.forEach(s=>{const kn=kN(s.r);h+=`<span style="padding:0 3px;border:1px solid ${kn?'var(--gn)':'var(--bd)'};border-radius:2px;color:${kn?'var(--gn)':'var(--mt)'}" title="mod ${s.k}">${s.r}</span>`});
+    h+=`</div>`}
+  else if(ty==='r'&&rq>1){const zN=Math.abs(rp),z=zoneOf(zN);h+=` <span class="BG" style="background:${z.color}11;color:${z.color};border:1px solid ${z.color}33">${z.zone}</span>`}
+  // Build formula
+  if(ty==='i'){
+    const N=Math.abs(Math.round(val)),primes=fc(N),formulas=findFormula(N);
+    const uniq=[...new Set(primes)];const pks=uniq.map(p=>({p,c:primes.filter(x=>x===p).length,...(primeK(p)||{})}));
+    // If user entered a/b that equals integer, show original fraction
+    if(origFrac&&origFrac[1]!==1){
+      const op=origFrac[0],oq=origFrac[1],wOp=factorWord(Math.abs(op)),wOq=factorWord(oq);
+      h+=`<div style="font-family:var(--M);font-size:.6rem;color:var(--dm);margin-bottom:.15rem"><span style="color:var(--au)">${op}</span> / <span style="color:var(--au)">${oq}</span> = ${N}`;
+      if(wOp)h+=` <span style="color:var(--gn);font-size:.48rem">${Math.abs(op)}=${wOp}</span>`;
+      if(wOq)h+=` <span style="color:var(--gn);font-size:.48rem">${oq}=${wOq}</span>`;
+      h+=`</div>`}
+    // K-FORMULA as HERO if exists
+    if(formulas.length){
+      h+=`<div class="eq" style="font-size:1rem">${N} = ${formulas[0]}</div>`;
+      if(formulas.length>1)h+=`<div class="kw">${formulas.slice(1,3).map(f=>'= '+f).join(' · ')}</div>`}
+    else h+=`<div class="eq" style="font-size:.85rem">${primes.length>1?primes.join(' × '):`${N} is prime`}</div>`;
+    // K-annotation of primes (compact)
+    h+=`<div style="font-family:var(--M);font-size:.52rem;color:var(--dm);margin-top:.1rem">`;pks.forEach((pk,i)=>{
+      const exp=pk.c>1?`<sup>${pk.c}</sup>`:'';
+      if(pk.k&&pk.d===0)h+=`<span style="color:var(--gn)">${pk.p}${exp}=${pk.k}</span>`;
+      else if(pk.k)h+=`<span>${pk.p}${exp}=<span style="color:var(--pu)">${pk.k}${pk.d>0?'+':''}${pk.d}</span></span>`;
+      else h+=`<span style="color:var(--mt)">${pk.p}${exp}</span>`;
+      if(i<pks.length-1)h+=` · `});h+=`</div>`;
+    // Top K-pairs: level rule — total digits = len(N)+1
+    if(N>20&&primes.length>1){const sq=Math.floor(Math.sqrt(N)),nd=String(N).length;
+      const target=nd+1;// multiplication: +1
+      const fps=[];
+      const maxA=Math.min(sq,Math.pow(10,Math.ceil(target/2)));// cap at balanced split size
+      for(let a=2;a<=maxA;a++){if(N%a!==0)continue;const b=N/a;
+        const da=String(a).length,db=String(b).length,tot=da+db;
+        const wa=factorWord(a),wb=factorWord(b);
+        // Prime K-annotation for factors without K-word
+        const pa=!wa?fc(a).map(p=>{const pk=primeK(p);return pk&&pk.d===0?pk.k:pk&&Math.abs(pk.d)<=1?(pk.k+(pk.d>0?'+':'')+pk.d):String(p)}).join('·'):null;
+        const pb=!wb?fc(b).map(p=>{const pk=primeK(p);return pk&&pk.d===0?pk.k:pk&&Math.abs(pk.d)<=1?(pk.k+(pk.d>0?'+':'')+pk.d):String(p)}).join('·'):null;
+        const hasInfo=wa||wb||pa||pb;if(!hasInfo)continue;
+        let sc=(wa?3:pa?1:0)+(wb?3:pb?1:0);
+        if(tot===target||tot===target-1)sc+=10;// exact level = huge bonus
+        else if(Math.abs(tot-target)===1)sc+=5;// near level
+        fps.push({a,b,wa,wb,pa,pb,sc,tot})}
+      // Compute Digit-TAX for each pair (source signal from E₈)
+      fps.forEach(fp=>{const m=Math.max(String(fp.a).length,String(fp.b).length);
+        const sa=String(fp.a).padStart(m,'0'),sb=String(fp.b).padStart(m,'0');
+        fp.taxH=0;for(let i=0;i<m;i++){if(KD[+sa[i]+ +sb[i]])fp.taxH++}fp.taxL=m});
+      fps.sort((a,b)=>{
+        const balA=Math.min(String(a.a).length,String(a.b).length);
+        const balB=Math.min(String(b.a).length,String(b.b).length);
+        if(balB!==balA)return balB-balA;// 2. balance
+        if(b.a!==a.a)return b.a-a.a;return b.sc-a.sc});
+      // STRICT: only on-target pairs
+      const onTarget=fps.filter(f=>f.tot===target||f.tot===target-1);
+      if(!onTarget.length&&fps.length)h+=`<div style="font-family:var(--M);font-size:.4rem;color:var(--dm);margin-top:.1rem">${target-1}–${target}ц: no pairs</div>`;
+      onTarget.slice(0,4).forEach((fp,i)=>{
+        const aComp=fc(fp.a).length>1&&!KD[fp.a];
+        const bridge=aComp&&(fp.wa||fp.pa);
+        h+=`<div style="font-family:var(--M);font-size:${i?'.55':'.65'}rem;color:var(--tx);margin-top:${i?'.06':'.18'}rem${bridge?';border-left:2px solid var(--au);padding-left:.3rem':''}">`;
+        h+=`<span style="color:var(--mt)">=</span> <span style="color:var(--au)">${fp.a}</span> × <span style="color:var(--au)">${fp.b}</span>`;
+        if(fp.wa)h+=` <span style="font-size:.48rem;color:var(--gn)">${fp.a}=${fp.wa}</span>`;
+        else if(fp.pa)h+=` <span style="font-size:.44rem;color:var(--pu)">${fp.a}=${fp.pa}</span>`;
+        if(bridge)h+=` <span style="font-size:.4rem;color:var(--au)">★ ${fc(fp.a).join('×')}</span>`;
+        if(fp.wb)h+=` <span style="font-size:.48rem;color:var(--gn)">${fp.b}=${fp.wb}</span>`;
+        else if(fp.pb)h+=` <span style="font-size:.44rem;color:var(--pu)">${fp.b}=${fp.pb}</span>`;
+        h+=` <span style="font-size:.36rem;color:${fp.tot===target?'var(--cy)':'var(--dm)'}">${String(fp.a).length}+${String(fp.b).length}=${fp.tot}</span>`;
+        if(fp.taxH)h+=` <span style="font-size:.34rem;color:${fp.taxH===fp.taxL?'var(--gn)':'var(--mt)'}">τ${fp.taxH}/${fp.taxL}</span>`;
+        h+=`</div>`})}
+  }else if(ty==='r'){
+    const arp=Math.abs(rp),wRp=factorWord(arp),wRq=factorWord(Math.abs(rq));
+    let splitHero=null;
+    if(origFrac&&(origFrac[0]!==rp||origFrac[1]!==rq)){
+      // User entered explicit a/b — show ORIGINAL as hero
+      const op=origFrac[0],oq=origFrac[1],aop=Math.abs(op),gcd=Math.round(aop/arp);
+      const wOp=factorWord(aop),wOq=factorWord(oq);
+      h+=`<div class="eq">${op} / ${oq}</div>`;
+      h+=`<div class="kw">`;
+      if(wOp)h+=`<span style="color:var(--gn)">${aop}=${wOp}</span> `;else h+=`<span style="color:var(--dm)">${aop}=${fc(aop).join('×')}</span> `;
+      if(wOq)h+=`<span style="color:var(--gn)">${oq}=${wOq}</span>`;else h+=`<span style="color:var(--dm)">${oq}=${fc(oq).join('×')}</span>`;
+      h+=`</div>`;
+      h+=`<div style="font-family:var(--M);font-size:.58rem;color:var(--dm);margin-top:.15rem">÷${gcd}${kN(gcd)?' = <span style="color:var(--pu)">'+kN(gcd)+'</span>':''} → <span style="color:var(--au)">${rp}/${rq}</span>`;
+      if(wRp||wRq){h+=` `;if(wRp)h+=`<span style="color:var(--gn);font-size:.5rem">${arp}=${wRp}</span> `;if(wRq)h+=`<span style="color:var(--gn);font-size:.5rem">${Math.abs(rq)}=${wRq}</span>`}
+      h+=`</div>`;
+    }else{
+      // ═══ SCORING ENGINE v10: 1 hero + 3 alternatives ═══
+      // First: check for S-18 split candidate (deeper fraction beyond precision boundary)
+      if(ratConv&&deepConv){
+        // Guard: skip split when convergent is confirmed (D_conv well below input precision)
+        const Dconv=2*Math.log10(Math.abs(rq));
+        const Dinput=raw.replace(/[^0-9]/g,'').length-1;// significant digits of input
+        const needsSplit=Dconv>=Dinput-1;// convergent uses nearly all input precision → might not be the true fraction
+        if(needsSplit){
+        const ri=cf.findIndex((x,i)=>i>=2&&Math.abs(x)>25);
+        if(ri>=2&&ri-1<cvs.length&&ri-2>=0){
+          const[hn1,kn1]=cvs[ri-1],[hn2,kn2]=cvs[ri-2];
+          const cfPrev=cf[ri-1];
+          if(cfPrev>=2&&cfPrev<=10){
+            const hn3=hn1-cfPrev*hn2,kn3=kn1-cfPrev*kn2;
+            const hI=hn2+hn3,kI=kn2+kn3;
+            const splitCands=[];
+            for(let c=1;c<=5;c++){const hd=c*hn1+hI,kd=c*kn1+kI;
+              if(kd>0&&kd<1e9){const re=Math.abs(hd/kd-val)/(Math.abs(val)||1);
+                if(re<1e-5)splitCands.push({c,hd,kd,D:(2*Math.log10(kd)).toFixed(1)})}}
+            if(splitCands.length){
+              // Navigation Law: c = cfPrev (zero new parameters — reuse the original CF element)
+              const navC=splitCands.find(sc=>sc.c===cfPrev);
+              if(navC)splitHero=navC;
+              else splitHero=splitCands[0];// fallback
+            }
+          }
+        }
+        }// needsSplit
+      }
+      // Display hero
+      if(splitHero){
+        // SPLIT HERO: the deeper fraction is THE answer
+        const sh=splitHero,wN=factorWord(sh.hd),wD=factorWord(sh.kd);
+        h+=`<div class="eq" style="font-size:1.1rem"><span style="color:var(--gn)">${sh.hd}</span> / <span style="color:var(--gn)">${sh.kd}</span></div>`;
+        h+=`<div class="kw">${wN?'<span style="color:var(--gn)">'+sh.hd+'='+wN+'</span> ':''}${wD?'<span style="color:var(--gn)">'+sh.kd+'='+wD+'</span>':''}</div>`;
+        h+=`<div style="font-family:var(--M);font-size:.52rem;color:var(--dm);margin-top:.1rem">S-18 split c=${sh.c} · D=${sh.D} · K-skeleton: <span style="color:var(--au)">${rp}/${rq}</span></div>`;
+      }else{
+        const cands=genCands(rp,rq);
+        if(cands.length&&cands[0].sc>0){
+          const hero=cands[0],ah=Math.abs(hero.np);
+          h+=`<div class="eq" style="font-size:1.1rem"><span style="color:var(--au)">${ah}</span> / <span style="color:var(--au)">${hero.nq}</span></div>`;
+          h+=`<div class="kw">`;
+          if(hero.wp)h+=`<span style="color:var(--gn)">${ah}=${hero.wp}</span> `;
+          if(hero.wq)h+=`<span style="color:var(--gn)">${hero.nq}=${hero.wq}</span>`;
+          h+=`</div>`;
+          h+=`<div style="font-family:var(--M);font-size:.52rem;color:var(--dm);margin-top:.1rem">×${hero.k}${KD[hero.k]?'=<span style="color:var(--pu)">'+KD[hero.k][0]+'</span>':''}${kPow(hero.k)?' ='+kPow(hero.k).label:''} from <span style="color:var(--au)">${rp}/${rq}</span></div>`;
+          cands.slice(1,4).forEach(c=>{const ac=Math.abs(c.np);
+            h+=`<div style="font-family:var(--M);font-size:.5rem;color:var(--dm);margin-top:.06rem;padding-left:.25rem;border-left:1px solid var(--bd)"><span style="color:var(--au)">${ac}/${c.nq}</span> ×${c.k} ${c.tags.slice(0,2).map(t=>'<span style="color:var(--gn)">'+t+'</span>').join(' ')}</div>`});
+        }else{
+          h+=`<div class="eq">${rp} / ${rq}</div>`;
+          h+=`<div class="kw">${arp}=${fc(arp).join('×')} · ${Math.abs(rq)}=${fc(Math.abs(rq)).join('×')}</div>`;
+        }
+      }
+    }
+    if(arp>1||Math.abs(rq)>1)h+=`<div class="sub">num: ${kDec(arp)} · den: ${kDec(Math.abs(rq))}</div>`;
+    // Deep convergent info (compact)
+    if(deepConv&&!splitHero){const[dp,dq,digs]=deepConv;
+      h+=`<div style="font-family:var(--M);font-size:.42rem;color:var(--mt);margin-top:.1rem">deeper: ${dp}/${dq} D=${(2*Math.log10(dq)).toFixed(1)} — needs ≥${digs} digits</div>`}
+    // K-PRECISION LAYERS: q_red (math) vs q_raw (code)
+    const qRed=Math.abs(rq);
+    const qRaw=origFrac?Math.abs(origFrac[1]):qRed;
+    const Dmath=(2*Math.log10(qRed)).toFixed(1);
+    const digMath=Math.floor(+Dmath);
+    const decStr=Math.abs(val).toFixed(Math.max(digMath+3,6)).split('.');
+    const frac=decStr[1]||'';
+    if(frac.length>2){
+      const m=Math.round(qRaw/qRed);const mk=m>1?kN(m):null;
+      const Dcode=m>1?(2*Math.log10(qRaw)).toFixed(1):null;
+      const digCode=Dcode?Math.floor(+Dcode):digMath;
+      h+=`<div style="font-family:var(--M);font-size:.6rem;margin-top:.15rem;padding:.2rem .35rem;background:var(--bg);border-radius:4px;border:1px solid var(--bd)">`;
+      h+=`<span style="color:var(--mt);font-size:.5rem">0.</span>`;
+      for(let i=0;i<Math.min(frac.length,12);i++){
+        const math=i<digMath,code=i<digCode;
+        h+=`<span style="color:${math?'var(--au)':code?'var(--pu)':'var(--mt)'};font-weight:${math?'700':code?'500':'300'}">${frac[i]}</span>`}
+      h+=`<div style="font-size:.44rem;line-height:1.5;margin-top:.15rem">`;
+      h+=`<span style="color:var(--au)">q<sub>red</sub>=${qRed}</span> → D=${Dmath} (${digMath} math digits)`;
+      if(m>1){h+=`<br><span style="color:var(--pu)">q<sub>raw</sub>=${qRaw}</span> → D=${Dcode} (${digCode} code digits)`;
+        h+=`<br><span style="color:var(--cy)">m=${m}${mk?' = '+mk:''}</span> → ΔD=+${(2*Math.log10(m)).toFixed(1)} hidden K-layer`}
+      h+=`</div></div>`}
+    // ×-PARENTS: product decomposition (val = factor × k)
+    if(!origFrac&&!Number.isInteger(val)){
+      const dotPos=raw.indexOf('.');
+      if(dotPos>=0){const decP=raw.length-dotPos-1;const rawInt=parseInt(raw.replace('.',''));
+        const prods=[];for(let k=2;k<=24;k++){if(rawInt%k===0){const fi=rawInt/k;
+          const fv=(fi/Math.pow(10,decP)).toFixed(decP);
+          const wk=kN(k);prods.push({k,fv,wk})}}
+        if(prods.length){h+=`<div style="font-family:var(--M);font-size:.55rem;color:var(--dm);margin-top:.15rem">`;
+          h+=`<span style="color:var(--mt);font-size:.4rem">×-parents: </span>`;
+          prods.slice(0,3).forEach(p=>{
+            h+=`<span style="color:var(--au)">${p.fv}</span> × <span style="color:${p.wk?'var(--gn)':'var(--tx)'}">${p.k}${p.wk?'='+p.wk:''}</span> `});
+          h+=`</div>`}}}
+  }else if(ty==='a'&&alg){
+    const P=alg.rep[0];if(alg.per===1){const disc=P*P+4,dk=kN(disc);
+      h+=`<div class="eq">period [${P}] → y²−${P}y−1=0</div>`;
+      h+=`<div class="kw">Δ=${disc}${dk?' = '+dk:''}</div>`}
+    else h+=`<div class="eq">period [${alg.rep}]</div>`;
+  }else{
+    const kfr=kFunc(val);
+    if(kfr.length&&kfr[0].e<1)h+=`<div class="eq">${kfr[0].f}</div><div class="kw">err=${kfr[0].e<.01?kfr[0].e.toExponential(1):kfr[0].e.toFixed(3)}%</div>`;
+    else{// Projection scan
+      const ax=Math.abs(val),bases=[['π',PI],['K₈',240],['K₇',126],['K₆',72],['K₅',40],['K₄',24],['K₃',12],['D',14],['c',10],['TAX',7],['K₂',6],['d',4]];
+      let best=null;for(const[bn,bv]of bases){const q=ax/bv,qi=Math.round(q),err=Math.abs(q-qi),qk=kN(qi);if(qk&&err<.3&&(!best||err<best.err))best={bn,qi,qk,err}}
+      if(best)h+=`<div class="eq">≈ ${best.bn} × ${best.qk}</div><div class="kw">${best.bn}×${best.qi}, err=${(best.err*100).toFixed(1)}%</div>`;
+      else{const ip=Math.abs(cf[0]);h+=`<div class="eq">≈ ${kDec(ip)} + frac</div>`}
+      if(kfr.length)h+=`<div class="sub">${kfr.slice(0,2).map(r=>`${r.f} (${r.e.toFixed(1)}%)`).join(' · ')}</div>`}
+  }
+  h+=`</div>`;
+
+  // ═══ DIGIT-TAX (if exists) ═══
+  const dtN=isInt?Math.abs(Math.round(val)):(isRat?Math.abs(rp):0);
+  const dtR=dtN>10?digitTax(dtN):[];
+  if(dtR.length){const dt=dtR[0];
+    h+=`<div class="DT"><div class="hd">Digit-TAX Resonance ${dt.score>=1?'★':''} <span style="color:var(--dm)">${dt.hits}/${dt.vec.length}</span></div>`;
+    h+=`<div class="pair"><span class="n" style="color:var(--au)">${dt.a}</span> × <span class="n" style="color:var(--au)">${dt.b}</span> = ${dtN}</div>`;
+    h+=`<div class="grid">`;
+    dt.vec.forEach((v,i)=>{const k=dt.sig[i];
+      h+=`<div class="col"><div class="d">${dt.A[i]}</div><div class="plus">+</div><div class="d">${dt.B[i]}</div><div class="ln"></div><div class="s" style="color:${k?'var(--gn)':'var(--rd)'}">${v}</div><div class="k" style="color:${k?'var(--au)':'var(--mt)'}">${k||'—'}</div></div>`});
+    h+=`</div>`;
+    h+=`<div style="font-family:var(--M);font-size:.52rem;color:var(--au);margin-top:.2rem">→ (${dt.vec.join(',')}) = (${dt.code})</div>`;
+    if(dtR.length>1){h+=`<div style="font-family:var(--M);font-size:.45rem;color:var(--mt);margin-top:.15rem">`;dtR.slice(1,3).forEach(d=>{h+=`${d.a}×${d.b}→(${d.code}) ${d.hits}/${d.vec.length} · `});h+=`</div>`}
+    h+=`</div>`}
+
+  // ═══ DNA BAR ═══
+  h+=`<div class="DNA"><div style="display:flex;align-items:center;gap:.3rem;flex-wrap:wrap"><span class="BG ${tyCls}" style="font-size:.4rem">${tyLabel}</span><span style="font-family:var(--M);font-size:.48rem;color:var(--dm)">${cf.length}d</span>`;
+  // 𝒦-bridge compact
+  const kP=Math.abs(val)*KAP;for(const[k,v]of Object.entries(KD)){const ki=+k;if(ki>0&&Math.abs(kP-ki)<ki*.02){h+=`<span style="font-family:var(--M);font-size:.48rem;color:var(--gn)">𝒦→${v[0]}</span>`;break}}
+  // 𝒦-sigs compact
+  const t=cf.slice(1);for(const sig of KCFSIG){const ss=sig.join(',');for(let i=0;i<=t.length-sig.length;i++){if(t.slice(i,i+sig.length).join()===ss){h+=`<span style="font-family:var(--M);font-size:.45rem;color:var(--pu)">[${sig}]a${i+1}</span>`;break}}}
+  h+=`</div>`;
+  // CF digits
+  h+=`<div class="cf">`;cf.forEach((d,i)=>{const sig=KD[Math.abs(d)];const cls=i===0?'ip':(sig?sig[2]:'');h+=`<span class="D ${cls}" title="${sig?sig[0]+': '+sig[1]:''}">${d}</span>`;if(i===0)h+=`<span class="SC">;</span>`;else if(i<cf.length-1)h+=`<span class="SC">,</span>`});h+=`</div></div>`;
+
+  // ═══ TAX-PARSE: digit structure via 7-separators ═══
+  {const isDiv=ty==='r'||ty==='t';
+  // Use RAW input to avoid float noise
+  const rawDig=raw.replace(/[^0-9]/g,'');
+  const taxDig=isDiv?rawDig:String(Math.abs(Math.round(val)));
+  if(taxDig.includes('7')&&taxDig.length>3){
+    const parts=taxDig.split('7');
+    const groups=parts.filter(g=>g.length>0).map(g=>g.length);
+    if(groups.length>=2){
+      h+=`<div style="font-family:var(--M);font-size:.52rem;margin-top:.15rem;padding:.15rem .3rem;background:var(--bg);border:1px solid var(--bd);border-radius:4px">`;
+      h+=`<span style="color:var(--mt);font-size:.4rem">TAX${isDiv?'↓':'↑'} </span>`;
+      parts.forEach((p,i)=>{
+        if(p.length)for(const c of p)h+=`<span style="color:var(--tx)">${c}</span>`;
+        if(i<parts.length-1)h+=`<span style="color:var(--au);font-weight:700">7</span>`;
+      });
+      h+=`<br><span style="font-size:.4rem;color:var(--dm)">groups: </span>`;
+      groups.forEach((g,i)=>{
+        h+=`<span style="color:${i<2?'var(--au)':'var(--mt)'};font-weight:${i<2?'600':'300'}">${g}ц</span>`;
+        if(i<groups.length-1)h+=`<span style="color:var(--mt)"> · </span>`});
+      // Direction-specific label
+      if(isDiv&&groups.length>=2)h+=` <span style="font-size:.38rem;color:var(--cy)">↓ p=${groups[0]}ц q=${groups[1]}ц (reduced)</span>`;
+      else if(!isDiv&&groups.length>=2)h+=` <span style="font-size:.38rem;color:var(--cy)">↑ a=${groups[0]}ц (primitive)</span>`;
+      h+=`</div>`}}}
+
+  // ═══ EXPANDABLE DETAILS ═══
+  function panel(id,title,content){return`<div class="P"><div class="PH" onclick="this.classList.toggle('open');const b=this.nextElementSibling;b.style.display=b.style.display==='block'?'none':'block';this.querySelector('.arr').textContent=b.style.display==='block'?'▾':'▸'"><span class="arr">▸</span>${title}</div><div class="PB">${content}</div></div>`}
+
+  // Scanner
+  let sc='';const ax=Math.abs(val),bases2=[['π',PI],['K₈',240],['K₇',126],['K₆',72],['K₅',40],['K₄',24],['K₃',12],['D',14],['c',10],['TAX',7],['K₂',6],['d',4]];
+  bases2.forEach(([bn,bv])=>{const q=ax/bv,qi=Math.round(q),rem=ax-bv*qi,qk=kN(qi),rk=kN(Math.abs(Math.round(rem)));
+    if(qk||Math.abs(rem)<3)sc+=`<div class="r">÷${bn}→${qi}${qk?' <span class="f">='+qk+'</span>':''} ${rem?'r='+rem.toFixed(3):''}${rk?' <span class="f">≈'+rk+'</span>':''}</div>`});
+  h+=panel('scan','Scanner · Projections',sc);
+
+  // Spectral · Zone panel (v9)
+  if(ty==='i'){const zN=Math.abs(Math.round(val)),z=zoneOf(zN),sp=spectral(zN),r240=((zN%240)+240)%240;
+    let zz=`<div class="r"><span class="o">ZONE:</span> <span style="color:${z.color};font-weight:600">${z.zone} ${z.name}</span> <span style="color:var(--mt)">(mod 240 = ${r240})</span></div>`;
+    zz+=`<div class="r"><span class="o">SPECTRAL:</span> `;
+    sp.forEach(s=>{const kn=kN(s.r);zz+=`<span style="color:${kn?'var(--gn)':'var(--tx)'}">mod ${s.k}→${s.r}${kn?' ='+kn:''}</span> `});
+    zz+=`</div>`;
+    // Collatz v2 hint
+    const v2=zN>0?(zN&-zN).toString(2).length-1:0;
+    zz+=`<div class="r"><span class="o">v₂(N):</span> ${v2} <span class="o">v₂(N+1):</span> ${((zN+1)&-(zN+1)).toString(2).length-1} <span class="o">mod 16:</span> ${zN%16}${zN%16===15?' <span class="f">PROMOTER 1111</span>':''}</div>`;
+    h+=panel('spec','Spectral · Zone (E₈)',zz)}
+
+  // Convergents
+  let cc='';const sh=cvs.length>10?[...cvs.slice(0,4),null,...cvs.slice(-3)]:cvs;
+  sh.forEach((c,idx)=>{if(!c){cc+=`<div class="r" style="color:var(--mt)">⋮</div>`;return}const ri=idx>4?cvs.length-(sh.length-idx):idx;const prec=2*Math.log10(Math.abs(c[1])||1);const inK=prec<=INFO_CAP;const trueF=ri+1<cf.length&&Math.abs(cf[ri+1])>25;cc+=`<div class="r" style="color:${trueF?'var(--gn)':inK?'var(--tx)':'var(--mt)'}${trueF?';font-weight:600':''}">a<sub>${ri}</sub> <span class="n">${c[0]}/${c[1]}</span> = ${(c[0]/c[1]).toFixed(8)} <span style="font-size:.38rem;color:${trueF?'var(--gn)':inK?'var(--au)':'var(--mt)'}">D=${prec.toFixed(1)}${trueF?' ◀TRUE':inK?' ◀signal':''}</span></div>`});
+  cc+=`<div class="r" style="font-size:.4rem;color:var(--ad)">K-basis capacity: log₂(K₈) = ${INFO_CAP.toFixed(1)} bits ≈ ${(INFO_CAP*Math.LOG2E/Math.log(10)*2).toFixed(0)} digits</div>`;
+  h+=panel('conv','Convergent Ladder',cc);
+
+  // Genealogy
+  let gg='';
+  if(ty==='i'){const N=Math.abs(Math.round(val));
+    gg+=`<div class="r"><span class="o">PRIMES:</span> ${fc(N).join(' × ')}</div>`;
+    // All factor pairs with K-words (top 5 by score)
+    const sq=Math.floor(Math.sqrt(N));const fps=[];
+    for(let a=2;a<=Math.min(sq,99999);a++){if(N%a!==0)continue;const b=N/a;
+      const wa=factorWord(a),wb=factorWord(b);fps.push({a,b,wa,wb})}
+    const rich=fps.filter(f=>f.wa||f.wb).sort((x,y)=>{
+      const sx=(x.wa?1:0)+(x.wb?1:0)+(x.a>10&&x.wa?1:0)+(x.b>10&&x.wb?1:0);
+      const sy=(y.wa?1:0)+(y.wb?1:0)+(y.a>10&&y.wa?1:0)+(y.b>10&&y.wb?1:0);
+      return sy!==sx?sy-sx:Math.min(y.a,y.b)-Math.min(x.a,x.b)});
+    if(rich.length){gg+=`<div class="r"><span class="o">K-PAIRS:</span></div>`;
+      rich.slice(0,5).forEach(f=>{gg+=`<div class="r">${f.a}×${f.b}${f.wa?' <span class="f">'+f.a+'='+f.wa+'</span>':''}${f.wb?' <span class="f">'+f.b+'='+f.wb+'</span>':''}</div>`})}
+    gg+=`<div class="r"><span class="o">K-DEC:</span> <span class="n">${kDec(N)}</span></div>`;
+    gg+=`<div class="r"><span class="o">MOD:</span> `;[4,14,30,24,12,6,7,240].forEach(d=>{const r=N%d;gg+=`${d}→${r===0?'<span class="f">0✓</span>':r} `});gg+=`</div>`;
+    const formulas=findFormula(N);if(formulas.length)formulas.forEach(f=>{gg+=`<div class="r">= <span class="n">${f}</span></div>`});
+  }else if(ty==='r'){
+    gg+=`<div class="r"><span class="o">FRAC:</span> <span class="n">${rp}/${rq}</span></div>`;
+    if(Math.abs(rp)>=2)gg+=`<div class="r"><span class="o">NUM:</span> <span class="n">${kDec(Math.abs(rp))}</span></div>`;
+    if(rq>=2)gg+=`<div class="r"><span class="o">DEN:</span> <span class="n">${kDec(rq)}</span></div>`;
+  }else if(ty==='t'){
+    const kfr=kFunc(val);kfr.forEach(r=>{gg+=`<div class="r"><span class="f">${r.f}</span> err=${r.e.toFixed(2)}%</div>`});
+    // K-sigs
+    cf.forEach((d,i)=>{if(i>0&&KD[Math.abs(d)])gg+=`<div class="r">a<sub>${i}</sub>=${d} → <span class="f">${KD[Math.abs(d)][0]}</span> ${KD[Math.abs(d)][1]}</div>`});
+  }
+  if(gg)h+=panel('gen','Genealogy · K-Words',gg);
+
+  // More digit TAX details
+  if(dtR.length>1){let dd='';dtR.forEach(d=>{dd+=`<div class="r">${d.a}×${d.b} → (${d.vec.join(',')}) = <span class="n">(${d.code})</span> <span class="${d.score>=1?'f':'o'}">${d.hits}/${d.vec.length}</span></div>`});
+    h+=panel('dtx','Digit-TAX · All Pairs',dd)}
+
+  document.getElementById('O').innerHTML=h;document.getElementById('O').style.display='block';
+  document.getElementById('O').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('NI').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+document.getElementById('GO').addEventListener('click',run);
+</script></body></html>
